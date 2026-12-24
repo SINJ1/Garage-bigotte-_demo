@@ -16,10 +16,14 @@ const es=new T.Scene;es.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.Mesh
 [[0,7,0,9,.5],[7,2,3,.5,5],[-7,1,-3,.5,4],[0,-1,8,8,.4]].forEach(([x,y,z,w,h])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(7,7,7),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)});
 S.environment=new T.PMREMGenerator(R).fromScene(es,.03).texture;
 const steel=new T.MeshStandardMaterial({color:0xc9cdd2,metalness:1,roughness:.3}),red=new T.MeshStandardMaterial({color:0xd7351f,metalness:.65,roughness:.35});
-function gear(Rr,N,hr,mat,holes){const s=new T.Shape,r1=Rr*.86,w1=Math.PI/N*.62,w2=Math.PI/N*.34;for(let i=0;i<N;i++){const a=i*2*Math.PI/N,p=[[r1,a-w1],[Rr,a-w2],[Rr,a+w2],[r1,a+w1]];p.forEach(([r,t],j)=>{const x=Math.cos(t)*r,y=Math.sin(t)*r;i===0&&j===0?s.moveTo(x,y):s.lineTo(x,y)})}s.closePath();
-const h=new T.Path;h.absarc(0,0,hr,0,6.2832,true);s.holes.push(h);for(let i=0;i<holes;i++){const a=i/holes*6.2832,q=new T.Path;q.absarc(Math.cos(a)*Rr*.54,Math.sin(a)*Rr*.54,Rr*.13,0,6.2832,true);s.holes.push(q)}
-const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.34,bevelEnabled:true,bevelSize:.025,bevelThickness:.025,bevelSegments:2,curveSegments:24}),mat);m.position.z=-.17;const g=new T.Group;g.add(m);return g}
-const g1=gear(1.7,22,.35,steel,6),g2=gear(.98,12,.22,red,4);const D=2.5,ang=.62;g2.position.set(Math.cos(ang)*D,Math.sin(ang)*D,0);g2.userData.ph=Math.PI/12;G.add(g1,g2);G.position.set(-.5,-.2,0);
+// Deux roues de même module, profil en développante de cercle : les dents s'emboîtent sans se traverser
+const MOD=.142,PA=25*Math.PI/180,inv=x=>Math.tan(x)-x;
+function gear(N,hr,mat,holes){const s=new T.Shape,rp=MOD*N/2,rb=rp*Math.cos(PA),ra=rp+MOD,rf=rp-1.25*MOD,r0=Math.max(rb,rf),half=(Math.PI*MOD/2-.08*MOD)/(2*rp),th=r=>half+inv(PA)-inv(Math.acos(Math.min(1,rb/r)));
+const fl=[[rf,th(r0)]];for(let j=0;j<=8;j++){const r=r0+(ra-r0)*j/8;fl.push([r,th(r)])}
+for(let i=0;i<N;i++){const a=i*2*Math.PI/N;[...fl.map(([r,t])=>[r,a-t]),...fl.slice().reverse().map(([r,t])=>[r,a+t])].forEach(([r,t],j)=>{const x=Math.cos(t)*r,y=Math.sin(t)*r;i===0&&j===0?s.moveTo(x,y):s.lineTo(x,y)})}s.closePath();
+const h=new T.Path;h.absarc(0,0,hr,0,Math.PI*2,true);s.holes.push(h);for(let i=0;i<holes;i++){const a=i/holes*Math.PI*2,q=new T.Path;q.absarc(Math.cos(a)*rf*.6,Math.sin(a)*rf*.6,rf*.17,0,Math.PI*2,true);s.holes.push(q)}
+const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.34,bevelEnabled:true,bevelSize:.012,bevelOffset:-.012,bevelThickness:.025,bevelSegments:2,curveSegments:24}),mat);m.position.z=-.17;const g=new T.Group;g.add(m);return g}
+const N1=22,N2=12,g1=gear(N1,.35,steel,6),g2=gear(N2,.22,red,4);const D=MOD*(N1+N2)/2,ang=.62;g2.position.set(Math.cos(ang)*D,Math.sin(ang)*D,0);g2.userData.ph=(ang*(N1+N2)+Math.PI*(N2-1))/N2;G.add(g1,g2);G.position.set(-.5,-.2,0);
 const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const ov=getComputedStyle(cv).position==="absolute";if(ov)C.setViewOffset(w,h,-w*.2,0,w,h);else C.clearViewOffset()};addEventListener("resize",size);size();
 const e3=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3),t0=performance.now();let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 (function f(){requestAnimationFrame(f);if(scrollY>hero.clientHeight)return;const t=still?9:(performance.now()-t0)/1000,sc=Math.min(1,scrollY/hero.clientHeight),k=e3((t-1)/2.4),a=-(1-k)*4+t*.1+sc*2;
