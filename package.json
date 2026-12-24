@@ -1,0 +1,1 @@
+{ "name": "garage-bigotte", "private": true, "scripts": { "build": "node scripts/fetch-images.mjs" } }

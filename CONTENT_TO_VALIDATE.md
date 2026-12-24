@@ -1,0 +1,11 @@
+# Garage Bigotte, à valider avec le garage
+- Aucune page Facebook ni site existant analysé : contenus repris du brief.
+- Horaires (lundi au vendredi 9h-12h / 14h-18h, fermé le week-end) : issus d'annuaires, affichés « à confirmer ». Aucun statut ouvert/fermé n'est affiché.
+- Téléphones : 06 75 43 40 77 (utilisé pour l'appel) et 03 21 40 35 42 (non affiché) : lequel garder ?
+- Adresse 218 rue Émile Zola, 62800 Liévin : à confirmer.
+- Note « 4,7 sur 5, 73 avis (fiche publique) » : relevée sur une fiche publique, à vérifier avant mise en ligne. Aucun avis cité.
+- Prestations (diagnostic, recherche de panne, embrayage, FAP, révision, vidange, freinage, pneumatiques, climatisation, batterie, distribution, amortisseurs, échappement) : issues d'annuaires, à confirmer. Aucune promesse de résultat sur le FAP.
+- Parcours en 4 étapes de la section « Approche » : proposition de la maquette, pas une procédure officielle.
+- Photos : génériques, libres de droits, téléchargées automatiquement (crédits à afficher pour CC BY). Ce ne sont pas des photos du garage : à remplacer.
+- Logo et couleurs : aucun trouvé. Identité (anthracite, blanc chaud, rouge) proposée.
+- Mentions légales : à compléter. Aucun e-mail connu : ni formulaire ni bouton e-mail.
